@@ -1,0 +1,60 @@
+<!DOCTYPE html> <!--es una declaracion especial que le dice al navegador que el documento es HTML5 -->
+<html Lang="es"> <!-- Lang="es" indica al navegador que el contenido esta en español -->
+<head> <!-- Encabezado de la página -->
+    <meta charset="UTF-8"> <!-- define la codificacion de caracteres -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--ajusta el diseño de vista a dispositivos moviles permitiendo una correcta visualizacion y adaptabilidad al tamaño de la pantalla-->
+    <link rel="stylesheet" href="estilos.css"> <!--link que vincula con el archivo de estilo css del documento-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous"> <!-- Carga la hoja de estilos de Bootstrap desde CDN para usar sus componentes -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"/> <!-- Carga los íconos de Google "Material Symbols Outlined" -->
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script> <!-- Carga la librería SweetAlert para mostrar alertas modernas y personalizadas -->
+    <script src="app.js"></script> <!--Enlace el archivo JavaScript de mi documento para funcionalidades-->
+    <title>Gestor de Contraseña</title> <!--Titulo de la Pagina Web-->
+</head> <!--terminacion del encabezado-->
+<body style="background-color: rgb(172, 197, 230)"> <!-- Establece el color de fondo del cuerpo de la página -->
+    <div id="main" class="container"> <!-- Contenedor principal de la página -->
+        <div id="marco" class="container my-5 text-center"> <!-- Contenedor del formulario con margen y centrado -->
+            <h1>Gestor de Contraseña - Editar</h1> <!-- Título de la sección -->
+            
+            <div class="form-group"> <!-- Espacio para editar la plataforma -->
+                <label for="plataforma">Plataforma: </label>
+                <input type="text" class="form-control" name="plataforma" id="plataforma" placeholder="plataforma">
+            </div>    
+            
+            <div class="form-group"> <!-- Espacio para editar el usuario -->
+                <label for="usuario">Usuario</label>
+                <input type="text" class="form-control" name="usuario" id="usuario" placeholder="usuario">
+            </div>
+
+            <div class="form-group"> <!-- Campo para editar la clave (contraseña) -->
+                <label for="clave">Clave</label>
+                <input type="password" class="form-control" name="clave" id="clave" placeholder="clave">
+            </div>
+            
+            <div class="tarjeta"> <!-- Sección de botones -->
+                <button type="button" class="btn btn-info" onclick="modificar(variable1)"> <!-- Botón para guardar los cambios, llama a la función modificar con un parámetro -->
+                    <img src="imagenes/agregar.png" height="60" width="60"/>Guardar</button>
+                
+                <button type="button" class="btn btn-warning" onclick="location.href = 'index.html'">  <!-- Botón para regresar a la página principal -->
+                    <img src="imagenes/atras.png" height="60" width="60"/>Regresar</button>
+            </div>
+        </div>
+    </div>
+
+    <script> // Script para obtener parámetros de la URL y cargar los datos en el formulario //
+            /**
+             * Función que extrae un parámetro por su nombre desde la URL
+            * Ejemplo: si la URL es editar.html?variable1=5, esta función extrae '5'
+            */
+        function getParameterByName(name) {
+            name = name.replace(/[\[]/, "\\[").replace(/[\[]/, "\\[");
+            var regex = new RegExp("[\\?&]" + name + "=([^&#)*)");
+            results = regex.exec(location.search);
+            return results === null? "" : decodeURIComponent(results[1].replace(/\+/g, " "));
+        }
+        var variable1 = getParameterByName('variable1'); // Guardamos en una variable el valor del parámetro 'variable1' desde la URL //
+        consulta_individual(variable1)// Llamamos a una función para consultar la información actual (debes tener definida esta función) //
+    </script>
+</body>
+</html>            
+

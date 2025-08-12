@@ -1,0 +1,42 @@
+/* Estilos globales para el cuerpo del documento */
+body {
+    font-family: Arial, Helvetica, sans-serif; /* Fuente principal de la página */
+    --bs-body-line-height: 1.4; /* Línea base de altura del cuerpo (variable personalizada de Bootstrap) */
+    --bv-body-bg: var(--bs-gray-100); /* Fondo base del cuerpo (referencia a otra variable de Bootstrap) */
+}
+
+/* Estilos para el contenedor principal */
+#main {
+    margin: 0 auto; /* Centra horizontalmente el contenido */
+    padding: 10px;   /* Espaciado interno alrededor del contenido */
+}
+
+/* Estilos para el formulario o caja principal */
+#marco {
+    border-radius: 5px;                    /* Bordes redondeados */
+    border-style: solid;                   /* Borde sólido */
+    border-color: gray;                    /* Color del borde */
+    background-color: rgb(240, 243, 250);  /* Color de fondo suave */
+    width: 80%;                            /* Ancho del contenedor (80% del padre) */
+    padding: 5px;                          /* Espaciado interno */
+}
+
+/* Estilos para la tabla si se usa dentro del formulario */
+.table {
+    --bs-table-color: var(--bs-gray-600);       /* Color del texto de la tabla */
+    --bs-table-bg: var(--bs-gray-100);          /* Color de fondo de la tabla */
+    --bs-table-border-color: transparent;       /* Color del borde de la tabla (invisible) */
+}
+
+/* Estilos para la sección que contiene botones u otras tarjetas */
+.tarjeta {
+    padding: 10px;                              /* Espaciado interno */
+    font-family: Arial, Helvetica, sans-serif;  /* Fuente de texto */
+    font-size: 20px;                            /* Tamaño del texto */
+}
+
+/* Estilos para las etiquetas <label> del formulario */
+label {
+    font-weight: bold;  /* Texto en negrita */
+    padding: 5px;       /* Espaciado interno alrededor del texto del label */
+}
